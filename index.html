@@ -7,107 +7,43 @@
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
   :root {
-    --bg: #1e1b18;
-    --panel: #2b2622;
-    --border: #4a3f35;
-    --gold: #d9a05b;
-    --text: #f3ece1;
-    --muted: #b0a496;
-    --board-wood: #deb887;
-    --board-line: #4e341e;
-    --accent: #b91c1c;
-    --ok: #15803d;
+    --bg: #1e1b18; --panel: #2b2622; --border: #4a3f35;
+    --gold: #d9a05b; --text: #f3ece1; --muted: #b0a496;
+    --board-wood: #deb887; --accent: #b91c1c; --ok: #15803d;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    padding: 12px;
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif;
+    background: var(--bg); color: var(--text);
+    display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 12px;
   }
-  header {
-    width: 100%;
-    max-width: 720px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
+  header, .panel, .net-bar, .log { width: 100%; max-width: 720px; }
+  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
   h1 { margin: 0; font-size: 1.2rem; color: var(--gold); letter-spacing: 1px; }
-  .tabs { display: flex; gap: 6px; }
+  .tabs, .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   button, select, input {
-    font-family: inherit;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    color: var(--text);
-    padding: 7px 12px;
-    font-size: 0.85rem;
-    cursor: pointer;
+    font-family: inherit; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--panel); color: var(--text); padding: 7px 12px; font-size: 0.85rem; cursor: pointer;
   }
   button.active { background: var(--gold); color: #1e1b18; font-weight: 700; border-color: var(--gold); }
   button.primary { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 700; }
-  button.danger { background: var(--accent); border-color: var(--accent); color: #fff; }
-  button:disabled { opacity: 0.45; cursor: not-allowed; }
   .panel {
-    width: 100%;
-    max-width: 720px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 12px;
-    margin-bottom: 10px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 10px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .status { font-size: 0.9rem; font-weight: 600; color: var(--gold); }
   .sub-status { font-size: 0.8rem; color: var(--muted); }
-  .board-wrap {
-    width: 100%;
-    max-width: 600px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+  .board-wrap { width: 100%; max-width: 600px; display: flex; justify-content: center; }
   canvas {
-    width: 100%;
-    height: auto;
-    max-width: 580px;
-    border-radius: 10px;
-    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
-    background: var(--board-wood);
-    touch-action: manipulation;
-    cursor: pointer;
+    width: 100%; height: auto; max-width: 580px; border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45); background: var(--board-wood);
+    touch-action: manipulation; cursor: pointer;
   }
-  .net-bar {
-    width: 100%;
-    max-width: 720px;
-    display: none;
-    gap: 6px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
+  .net-bar { display: none; gap: 6px; flex-wrap: wrap; align-items: center; }
   .net-bar.show { display: flex; }
   input.room-input { width: 90px; text-transform: uppercase; text-align: center; font-weight: 700; }
-  .log {
-    width: 100%;
-    max-width: 720px;
-    font-size: 0.8rem;
-    color: var(--muted);
-    text-align: center;
-    margin-top: 8px;
-  }
+  .log { font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -156,10 +92,10 @@
 </div>
 
 <div class="board-wrap">
-  <canvas id="boardCanvas" width="600" height="660"></canvas>
+  <canvas id="boardCanvas" width="540" height="600"></canvas>
 </div>
 
-<div id="footerLog" class="log">中國象棋：含蹩馬腿、塞象眼、飛將與送將攔截 ｜ 圍棋：含提子、自殺禁手、打劫禁手與中國數子法結算</div>
+<div class="log">中國象棋：含位置加權 AI、蹩馬腿、塞象眼、飛將與送將攔截 ｜ 圍棋：含真眼保護、救氣、叫吃、打劫禁手與中國數子法結算</div>
 
 <script>
 // ========== 音效 ==========
@@ -168,10 +104,8 @@ const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 function playTone(freq, dur=0.06, type='triangle', vol=0.18) {
   if (!soundOn) return;
   if (audioCtx.state === 'suspended') audioCtx.resume();
-  const o = audioCtx.createOscillator();
-  const g = audioCtx.createGain();
-  o.type = type;
-  o.frequency.value = freq;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type; o.frequency.value = freq;
   g.gain.setValueAtTime(vol, audioCtx.currentTime);
   g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
   o.connect(g); g.connect(audioCtx.destination);
@@ -182,15 +116,12 @@ function toggleSound() {
   document.getElementById('btnSound').textContent = '音效：' + (soundOn ? '開' : '關');
 }
 
-// ========== 全域狀態 ==========
+// ========== 全域狀態與聯機 ==========
 const canvas = document.getElementById('boardCanvas');
 const ctx = canvas.getContext('2d');
-let currentGame = 'xiangqi'; // 'xiangqi' | 'go'
-let gameMode = 'ai';         // 'ai' | 'local' | 'online'
-let aiTimer = null;
+let currentGame = 'xiangqi', gameMode = 'ai', aiTimer = null;
+let peer = null, conn = null, myRole = null;
 
-// PeerJS 聯機
-let peer = null, conn = null, myRole = null; // xiangqi: 'r'|'b', go: 1|2
 function onModeChange() {
   gameMode = document.getElementById('modeSelect').value;
   document.getElementById('netBar').classList.toggle('show', gameMode === 'online');
@@ -228,8 +159,7 @@ function joinRoom() {
   const code = document.getElementById('roomInput').value.trim().toUpperCase();
   if (code.length !== 4) return setNetStatus('請輸入4碼房號');
   cleanupPeer();
-  peer = new Peer();
-  setNetStatus('連線中…');
+  peer = new Peer(); setNetStatus('連線中…');
   peer.on('open', () => {
     conn = peer.connect('gxpro-' + code);
     myRole = currentGame === 'xiangqi' ? 'b' : 2;
@@ -243,27 +173,17 @@ function bindConn() {
     if (msg.type === 'sync_game') {
       currentGame = msg.game;
       if (msg.goSize) document.getElementById('goSize').value = msg.goSize;
-      updateTabs();
-      resetGame(true);
-    } else if (msg.type === 'xq_move') {
-      applyXqMove(msg.r1, msg.c1, msg.r2, msg.c2, true);
-    } else if (msg.type === 'go_move') {
-      applyGoMove(msg.r, msg.c, true);
-    } else if (msg.type === 'go_pass') {
-      goPass(true);
-    } else if (msg.type === 'reset') {
-      resetGame(true);
-    }
+      updateTabs(); resetGame(true);
+    } else if (msg.type === 'xq_move') applyXqMove(msg.r1, msg.c1, msg.r2, msg.c2, true);
+    else if (msg.type === 'go_move') applyGoMove(msg.r, msg.c, true);
+    else if (msg.type === 'go_pass') goPass(true);
+    else if (msg.type === 'reset') resetGame(true);
   });
   conn.on('close', () => setNetStatus('對手已斷線'));
 }
 function sendNet(obj) { if (conn && conn.open) conn.send(obj); }
 
-function switchGame(g) {
-  currentGame = g;
-  updateTabs();
-  resetGame();
-}
+function switchGame(g) { currentGame = g; updateTabs(); resetGame(); }
 function updateTabs() {
   document.getElementById('tabXiangqi').classList.toggle('active', currentGame === 'xiangqi');
   document.getElementById('tabGo').classList.toggle('active', currentGame === 'go');
@@ -274,15 +194,13 @@ function resetGame(fromNet = false) {
   if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
   if (!fromNet && gameMode === 'online') sendNet({ type: 'reset' });
   if (currentGame === 'xiangqi') {
-    canvas.width = 540; canvas.height = 600;
-    initXiangqi();
+    canvas.width = 540; canvas.height = 600; initXiangqi();
   } else {
     canvas.width = 580; canvas.height = 580;
     initGo(parseInt(document.getElementById('goSize').value, 10));
   }
   draw();
 }
-
 function setStatus(main, sub = '') {
   document.getElementById('statusText').textContent = main;
   document.getElementById('subStatus').textContent = sub;
@@ -309,27 +227,21 @@ const XQ_NAMES = {
 };
 const XQ_VAL = { K:10000, R:900, C:450, N:400, B:200, A:200, P:100 };
 
-let xq = {
-  board: [], turn: 'r', selected: null, lastMove: null,
-  history: [], over: false
-};
+let xq = { board: [], turn: 'r', selected: null, lastMove: null, history: [], over: false };
 
 function initXiangqi() {
   xq.board = XQ_INIT.map(row => row.slice());
-  xq.turn = 'r'; xq.selected = null; xq.lastMove = null;
-  xq.history = []; xq.over = false;
+  xq.turn = 'r'; xq.selected = null; xq.lastMove = null; xq.history = []; xq.over = false;
   setStatus('紅方回合', gameMode === 'ai' ? '你執紅先走' : '點擊棋子移動');
 }
-function xqClone(b) { return b.map(r => r.slice()); }
-function xqColor(p) { return p ? p[0] : null; }
+const xqClone = b => b.map(r => r.slice());
 function xqFindKing(b, side) {
   const k = side + 'K';
   for (let r=0; r<10; r++) for (let c=0; c<9; c++) if (b[r][c] === k) return [r, c];
   return null;
 }
 function xqInPalace(r, c, side) {
-  if (c < 3 || c > 5) return false;
-  return side === 'r' ? (r >= 7 && r <= 9) : (r >= 0 && r <= 2);
+  return c >= 3 && c <= 5 && (side === 'r' ? (r >= 7 && r <= 9) : (r >= 0 && r <= 2));
 }
 function xqCountBetween(b, r1, c1, r2, c2) {
   let cnt = 0;
@@ -350,21 +262,16 @@ function xqIsPseudoLegal(b, r1, c1, r2, c2) {
   const dr = r2 - r1, dc = c2 - c1, ar = Math.abs(dr), ac = Math.abs(dc);
   if (t === 'K') {
     if (ar + ac === 1 && xqInPalace(r2, c2, side)) return true;
-    // 飛將（照面）
-    if (target && target[1] === 'K' && c1 === c2 && xqCountBetween(b, r1, c1, r2, c2) === 0) return true;
-    return false;
+    return Boolean(target && target[1] === 'K' && c1 === c2 && xqCountBetween(b, r1, c1, r2, c2) === 0);
   }
   if (t === 'A') return ar === 1 && ac === 1 && xqInPalace(r2, c2, side);
   if (t === 'B') {
-    if (ar !== 2 || ac !== 2) return false;
-    if (side === 'r' && r2 < 5) return false;
-    if (side === 'b' && r2 > 4) return false;
-    return !b[r1 + dr/2][c1 + dc/2]; // 塞象眼
+    if (ar !== 2 || ac !== 2 || (side === 'r' ? r2 < 5 : r2 > 4)) return false;
+    return !b[r1 + dr/2][c1 + dc/2];
   }
   if (t === 'N') {
     if (!((ar === 2 && ac === 1) || (ar === 1 && ac === 2))) return false;
-    if (ar === 2) return !b[r1 + dr/2][c1]; // 蹩馬腿
-    return !b[r1][c1 + dc/2];
+    return ar === 2 ? !b[r1 + dr/2][c1] : !b[r1][c1 + dc/2];
   }
   if (t === 'R') return (r1===r2 || c1===c2) && xqCountBetween(b, r1, c1, r2, c2) === 0;
   if (t === 'C') {
@@ -375,15 +282,12 @@ function xqIsPseudoLegal(b, r1, c1, r2, c2) {
   if (t === 'P') {
     const dir = side === 'r' ? -1 : 1;
     const crossed = side === 'r' ? r1 <= 4 : r1 >= 5;
-    if (dr === dir && dc === 0) return true;
-    if (crossed && dr === 0 && ac === 1) return true;
-    return false;
+    return (dr === dir && dc === 0) || (crossed && dr === 0 && ac === 1);
   }
   return false;
 }
 function xqIsKingInCheck(b, side) {
-  const k = xqFindKing(b, side);
-  if (!k) return true;
+  const k = xqFindKing(b, side); if (!k) return true;
   const opp = side === 'r' ? 'b' : 'r';
   for (let r=0; r<10; r++) for (let c=0; c<9; c++) {
     if (b[r][c] && b[r][c][0] === opp && xqIsPseudoLegal(b, r, c, k[0], k[1])) return true;
@@ -392,70 +296,66 @@ function xqIsKingInCheck(b, side) {
 }
 function xqKingsFaceEachOther(b) {
   const rk = xqFindKing(b, 'r'), bk = xqFindKing(b, 'b');
-  if (!rk || !bk) return false;
-  return rk[1] === bk[1] && xqCountBetween(b, rk[0], rk[1], bk[0], bk[1]) === 0;
+  return rk && bk && rk[1] === bk[1] && xqCountBetween(b, rk[0], rk[1], bk[0], bk[1]) === 0;
 }
 function xqGenLegalMoves(b, side) {
   const moves = [];
   for (let r1=0; r1<10; r1++) for (let c1=0; c1<9; c1++) {
-    const p = b[r1][c1];
-    if (!p || p[0] !== side) continue;
+    const p = b[r1][c1]; if (!p || p[0] !== side) continue;
     for (let r2=0; r2<10; r2++) for (let c2=0; c2<9; c2++) {
       if (!xqIsPseudoLegal(b, r1, c1, r2, c2)) continue;
-      const nb = xqClone(b);
-      nb[r2][c2] = nb[r1][c1]; nb[r1][c1] = '';
-      if (!xqKingsFaceEachOther(nb) && !xqIsKingInCheck(nb, side)) {
-        moves.push([r1, c1, r2, c2]);
-      }
+      const nb = xqClone(b); nb[r2][c2] = nb[r1][c1]; nb[r1][c1] = '';
+      if (!xqKingsFaceEachOther(nb) && !xqIsKingInCheck(nb, side)) moves.push([r1, c1, r2, c2]);
     }
   }
   return moves;
 }
 function xqIsLegal(b, r1, c1, r2, c2, side) {
   const p = b[r1][c1];
-  if (!p || p[0] !== side) return false;
-  if (!xqIsPseudoLegal(b, r1, c1, r2, c2)) return false;
-  const nb = xqClone(b);
-  nb[r2][c2] = nb[r1][c1]; nb[r1][c1] = '';
+  if (!p || p[0] !== side || !xqIsPseudoLegal(b, r1, c1, r2, c2)) return false;
+  const nb = xqClone(b); nb[r2][c2] = nb[r1][c1]; nb[r1][c1] = '';
   return !xqKingsFaceEachOther(nb) && !xqIsKingInCheck(nb, side);
 }
 function applyXqMove(r1, c1, r2, c2, fromNet = false) {
   if (xq.over || !xqIsLegal(xq.board, r1, c1, r2, c2, xq.turn)) return false;
   xq.history.push({ board: xqClone(xq.board), turn: xq.turn, lastMove: xq.lastMove });
   const captured = xq.board[r2][c2];
-  xq.board[r2][c2] = xq.board[r1][c1];
-  xq.board[r1][c1] = '';
-  xq.lastMove = [r1, c1, r2, c2];
-  xq.selected = null;
+  xq.board[r2][c2] = xq.board[r1][c1]; xq.board[r1][c1] = '';
+  xq.lastMove = [r1, c1, r2, c2]; xq.selected = null;
   playTone(captured ? 220 : 420, captured ? 0.1 : 0.05);
   if (!fromNet && gameMode === 'online') sendNet({ type: 'xq_move', r1, c1, r2, c2 });
 
   xq.turn = xq.turn === 'r' ? 'b' : 'r';
   const nextMoves = xqGenLegalMoves(xq.board, xq.turn);
   const inCheck = xqIsKingInCheck(xq.board, xq.turn);
-  if (nextMoves.length === 0) {
+  if (!nextMoves.length) {
     xq.over = true;
-    const winner = xq.turn === 'r' ? '黑方' : '紅方';
-    setStatus(winner + '獲勝！', inCheck ? '絕殺（將死）' : '困斃（無子可動）');
+    setStatus((xq.turn === 'r' ? '黑方' : '紅方') + '獲勝！', inCheck ? '絕殺（將死）' : '困斃（無子可動）');
     playTone(150, 0.25, 'sawtooth', 0.15);
   } else {
     setStatus((xq.turn === 'r' ? '紅方' : '黑方') + '回合', inCheck ? '將軍！' : '進行中');
   }
   draw();
-  if (!xq.over && gameMode === 'ai' && xq.turn === 'b') {
-    aiTimer = setTimeout(xqAiTurn, 250);
-  }
+  if (!xq.over && gameMode === 'ai' && xq.turn === 'b') aiTimer = setTimeout(xqAiTurn, 250);
   return true;
+}
+
+// 升級版：位置加權評估
+function xqPosBonus(type, r, c, side) {
+  const rr = side === 'b' ? r : 9 - r;
+  const centerDist = Math.abs(4 - c);
+  if (type === 'P') return rr >= 5 ? 90 + (rr - 5) * 18 - centerDist * 8 : rr * 5;
+  if (type === 'N') return 25 - centerDist * 10 + (rr >= 4 && rr <= 7 ? 20 : 0);
+  if (type === 'C') return (c === 4 ? 22 : 0) + (rr === 2 || rr === 4 ? 10 : 0);
+  if (type === 'R') return (rr >= 3 && rr <= 8 ? 18 : 0) + (centerDist <= 2 ? 12 : 0);
+  if (type === 'K') return -centerDist * 5 - rr * 8;
+  return 0;
 }
 function xqEval(b) {
   let s = 0;
   for (let r=0; r<10; r++) for (let c=0; c<9; c++) {
     const p = b[r][c]; if (!p) continue;
-    let v = XQ_VAL[p[1]];
-    if (p[1] === 'P') {
-      const crossed = p[0] === 'r' ? r <= 4 : r >= 5;
-      if (crossed) v += 80;
-    }
+    const v = XQ_VAL[p[1]] + xqPosBonus(p[1], r, c, p[0]);
     s += p[0] === 'b' ? v : -v;
   }
   return s;
@@ -463,9 +363,8 @@ function xqEval(b) {
 function xqMinimax(b, depth, alpha, beta, maxing) {
   const side = maxing ? 'b' : 'r';
   const moves = xqGenLegalMoves(b, side);
-  if (moves.length === 0) return maxing ? -99999 : 99999;
+  if (!moves.length) return maxing ? -99999 : 99999;
   if (depth === 0) return xqEval(b);
-  // 吃子優先排序
   moves.sort((a, d) => {
     const ta = b[a[2]][a[3]], td = b[d[2]][d[3]];
     return (td ? XQ_VAL[td[1]] : 0) - (ta ? XQ_VAL[ta[1]] : 0);
@@ -474,9 +373,8 @@ function xqMinimax(b, depth, alpha, beta, maxing) {
     let best = -Infinity;
     for (const [r1,c1,r2,c2] of moves) {
       const nb = xqClone(b); nb[r2][c2] = nb[r1][c1]; nb[r1][c1] = '';
-      const val = xqMinimax(nb, depth-1, alpha, beta, false);
-      if (val > best) best = val;
-      if (val > alpha) alpha = val;
+      best = Math.max(best, xqMinimax(nb, depth-1, alpha, beta, false));
+      alpha = Math.max(alpha, best);
       if (beta <= alpha) break;
     }
     return best;
@@ -484,9 +382,8 @@ function xqMinimax(b, depth, alpha, beta, maxing) {
     let best = Infinity;
     for (const [r1,c1,r2,c2] of moves) {
       const nb = xqClone(b); nb[r2][c2] = nb[r1][c1]; nb[r1][c1] = '';
-      const val = xqMinimax(nb, depth-1, alpha, beta, true);
-      if (val < best) best = val;
-      if (val < beta) beta = val;
+      best = Math.min(best, xqMinimax(nb, depth-1, alpha, beta, true));
+      beta = Math.min(beta, best);
       if (beta <= alpha) break;
     }
     return best;
@@ -497,17 +394,19 @@ function xqAiTurn() {
   const lvl = parseInt(document.getElementById('aiLevel').value, 10);
   const moves = xqGenLegalMoves(xq.board, 'b');
   if (!moves.length) return;
-  if (lvl === 1 && Math.random() < 0.35) {
-    const m = moves[Math.floor(Math.random()*moves.length)];
-    applyXqMove(...m); return;
+  if (lvl === 1 && Math.random() < 0.25) {
+    applyXqMove(...moves[Math.floor(Math.random()*moves.length)]); return;
   }
-  const depth = lvl === 3 ? 2 : 1;
+  const depth = lvl === 3 ? 2 : (lvl === 2 ? 1 : 0);
+  moves.sort((a, d) => {
+    const ta = xq.board[a[2]][a[3]], td = xq.board[d[2]][d[3]];
+    return (td ? XQ_VAL[td[1]] : 0) - (ta ? XQ_VAL[ta[1]] : 0);
+  });
   let best = -Infinity, pick = moves[0];
-  moves.sort(() => Math.random() - 0.5);
   for (const m of moves) {
-    const nb = xqClone(xq.board); nb[m[2]][m[3]] = nb[m[1] ? m[0] : m[0]][m[1]];
-    nb[m[2]][m[3]] = xq.board[m[0]][m[1]]; nb[m[0]][m[1]] = '';
-    const v = xqMinimax(nb, depth, -Infinity, Infinity, false);
+    const nb = xqClone(xq.board);
+    nb[m[2]][m[3]] = nb[m[0]][m[1]]; nb[m[0]][m[1]] = '';
+    const v = xqMinimax(nb, depth, -Infinity, Infinity, false) + (Math.random()*2 - 1);
     if (v > best) { best = v; pick = m; }
   }
   applyXqMove(...pick);
@@ -517,12 +416,11 @@ function xqAiTurn() {
 // ======================= 圍棋模組 =========================
 // =========================================================
 let goState = {
-  size: 9, board: [], turn: 1, // 1=黑, 2=白
-  captures: {1:0, 2:0}, prevHash: null, passCount: 0,
-  history: [], over: false, lastMove: null
+  size: 9, board: [], turn: 1, captures: {1:0, 2:0},
+  prevHash: null, passCount: 0, history: [], over: false, lastMove: null
 };
-function goHash(b) { return b.map(r => r.join('')).join('|'); }
-function goClone(b) { return b.map(r => r.slice()); }
+const goHash = b => b.map(r => r.join('')).join('|');
+const goClone = b => b.map(r => r.slice());
 function initGo(size) {
   goState = {
     size, board: Array.from({length:size}, () => Array(size).fill(0)),
@@ -540,15 +438,12 @@ function goNeighbors(r, c, sz) {
 function goGroupAndLibs(b, r, c) {
   const color = b[r][c], sz = b.length;
   const visited = new Set([r+','+c]), libs = new Set(), group = [[r,c]];
-  let qi = 0;
-  while (qi < group.length) {
-    const [cr, cc] = group[qi++];
+  for (let i=0; i<group.length; i++) {
+    const [cr, cc] = group[i];
     for (const [nr, nc] of goNeighbors(cr, cc, sz)) {
       const k = nr+','+nc;
       if (b[nr][nc] === 0) libs.add(k);
-      else if (b[nr][nc] === color && !visited.has(k)) {
-        visited.add(k); group.push([nr,nc]);
-      }
+      else if (b[nr][nc] === color && !visited.has(k)) { visited.add(k); group.push([nr,nc]); }
     }
   }
   return { group, libs: libs.size };
@@ -567,9 +462,9 @@ function goTryPlace(b, r, c, color, prevHash) {
     }
   }
   const selfInfo = goGroupAndLibs(nb, r, c);
-  if (selfInfo.libs === 0) return null; // 自殺手禁著
+  if (selfInfo.libs === 0) return null;
   const h = goHash(nb);
-  if (prevHash && h === prevHash) return null; // 打劫禁著
+  if (prevHash && h === prevHash) return null;
   return { board: nb, captured, hash: h, selfLibs: selfInfo.libs };
 }
 function applyGoMove(r, c, fromNet = false) {
@@ -578,44 +473,34 @@ function applyGoMove(r, c, fromNet = false) {
   const res = goTryPlace(goState.board, r, c, goState.turn, goState.prevHash);
   if (!res) return false;
   goState.history.push({
-    board: goClone(goState.board), turn: goState.turn,
-    captures: {...goState.captures}, prevHash: goState.prevHash,
-    passCount: goState.passCount, lastMove: goState.lastMove
+    board: goClone(goState.board), turn: goState.turn, captures: {...goState.captures},
+    prevHash: goState.prevHash, passCount: goState.passCount, lastMove: goState.lastMove
   });
-  goState.prevHash = curHash;
-  goState.board = res.board;
+  goState.prevHash = curHash; goState.board = res.board;
   goState.captures[goState.turn] += res.captured;
-  goState.passCount = 0;
-  goState.lastMove = [r, c];
+  goState.passCount = 0; goState.lastMove = [r, c];
   playTone(res.captured > 0 ? 280 : 520, res.captured > 0 ? 0.1 : 0.05);
   if (!fromNet && gameMode === 'online') sendNet({ type: 'go_move', r, c });
   goState.turn = goState.turn === 1 ? 2 : 1;
   setStatus((goState.turn===1?'黑方':'白方') + '回合', `提子 黑${goState.captures[1]} : 白${goState.captures[2]}`);
   draw();
-  if (!goState.over && gameMode === 'ai' && goState.turn === 2) {
-    aiTimer = setTimeout(goAiTurn, 220);
-  }
+  if (!goState.over && gameMode === 'ai' && goState.turn === 2) aiTimer = setTimeout(goAiTurn, 220);
   return true;
 }
 function goPass(fromNet = false) {
   if (goState.over) return;
   goState.history.push({
-    board: goClone(goState.board), turn: goState.turn,
-    captures: {...goState.captures}, prevHash: goState.prevHash,
-    passCount: goState.passCount, lastMove: goState.lastMove
+    board: goClone(goState.board), turn: goState.turn, captures: {...goState.captures},
+    prevHash: goState.prevHash, passCount: goState.passCount, lastMove: goState.lastMove
   });
-  goState.passCount++;
-  goState.prevHash = null;
+  goState.passCount++; goState.prevHash = null;
   if (!fromNet && gameMode === 'online') sendNet({ type: 'go_pass' });
   if (goState.passCount >= 2) {
     goState.over = true;
-    const score = goChineseScore(goState.board);
-    const komi = 6.5;
-    const wFinal = score.white + komi;
+    const score = goChineseScore(goState.board), komi = 6.5, wFinal = score.white + komi;
     const msg = score.black > wFinal ? `黑勝 ${(score.black - wFinal).toFixed(1)} 子` : `白勝 ${(wFinal - score.black).toFixed(1)} 子`;
     setStatus('對局結束：' + msg, `黑${score.black} ｜ 白${score.white}+貼目${komi}`);
-    draw();
-    return;
+    draw(); return;
   }
   goState.turn = goState.turn === 1 ? 2 : 1;
   setStatus((goState.turn===1?'黑方':'白方') + '回合（對方虛手）', `提子 黑${goState.captures[1]} : 白${goState.captures[2]}`);
@@ -623,16 +508,15 @@ function goPass(fromNet = false) {
   if (gameMode === 'ai' && goState.turn === 2) aiTimer = setTimeout(goAiTurn, 220);
 }
 function goChineseScore(b) {
-  const sz = b.length, seen = new Set();
-  let black = 0, white = 0;
+  const sz = b.length, seen = new Set(); let black = 0, white = 0;
   for (let r=0; r<sz; r++) for (let c=0; c<sz; c++) {
     if (b[r][c] === 1) black++;
     else if (b[r][c] === 2) white++;
     else if (!seen.has(r+','+c)) {
       const q = [[r,c]]; seen.add(r+','+c);
-      let touchB = false, touchW = false, i = 0;
-      while (i < q.length) {
-        const [cr, cc] = q[i++];
+      let touchB = false, touchW = false;
+      for (let i=0; i<q.length; i++) {
+        const [cr, cc] = q[i];
         for (const [nr, nc] of goNeighbors(cr, cc, sz)) {
           if (b[nr][nc] === 1) touchB = true;
           else if (b[nr][nc] === 2) touchW = true;
@@ -645,26 +529,52 @@ function goChineseScore(b) {
   }
   return { black, white };
 }
+
+// 升級版：真眼保護 + 救氣 + 叫吃 + 邊角偏好
+function goIsTrueEye(b, r, c, color) {
+  const sz = b.length;
+  for (const [nr, nc] of goNeighbors(r, c, sz)) if (b[nr][nc] !== color) return false;
+  let oppDiag = 0, totalDiag = 0;
+  for (const [dr, dc] of [[r-1,c-1],[r-1,c+1],[r+1,c-1],[r+1,c+1]]) {
+    if (dr < 0 || dr >= sz || dc < 0 || dc >= sz) continue;
+    totalDiag++;
+    if (b[dr][dc] === (color === 1 ? 2 : 1)) oppDiag++;
+  }
+  return totalDiag < 4 ? oppDiag === 0 : oppDiag <= 1;
+}
 function goAiTurn() {
   if (goState.over || goState.turn !== 2) return;
   const sz = goState.size, b = goState.board;
-  let best = -999, pick = null;
+  let best = -9999, pick = null;
   for (let r=0; r<sz; r++) for (let c=0; c<sz; c++) {
+    if (b[r][c] !== 0 || goIsTrueEye(b, r, c, 2)) continue;
     const res = goTryPlace(b, r, c, 2, goState.prevHash);
     if (!res) continue;
-    let sc = Math.random() * 2;
-    sc += res.captured * 20;
-    if (res.selfLibs === 1 && res.captured === 0) sc -= 12;
-    // 佔邊角/星位偏好
-    const mid = (sz - 1) / 2;
-    const dist = Math.abs(r - mid) + Math.abs(c - mid);
-    sc -= dist * 0.25;
+
+    let sc = Math.random() * 1.5 + res.captured * 40;
+    let savedGroup = false, atariOpp = false, adjOpp = 0, adjSelf = 0;
     for (const [nr, nc] of goNeighbors(r, c, sz)) {
-      if (b[nr][nc] === 1) sc += 2.2;
+      if (b[nr][nc] === 2) {
+        adjSelf++;
+        if (goGroupAndLibs(b, nr, nc).libs === 1 && goGroupAndLibs(res.board, nr, nc).libs >= 2) savedGroup = true;
+      }
+      if (b[nr][nc] === 1) {
+        adjOpp++;
+        if (goGroupAndLibs(res.board, nr, nc).libs === 1) atariOpp = true;
+      }
     }
+    if (savedGroup) sc += 25;
+    if (atariOpp) sc += 18;
+    if (res.selfLibs === 1 && res.captured === 0) sc -= 35;
+
+    const edgeR = Math.min(r, sz - 1 - r), edgeC = Math.min(c, sz - 1 - c);
+    if (edgeR === 2 || edgeC === 2) sc += 3.5;
+    if (edgeR === 0 || edgeC === 0) sc -= 4.0;
+    sc += adjOpp * 2.5 + adjSelf * 1.2;
+
     if (sc > best) { best = sc; pick = [r, c]; }
   }
-  if (!pick) goPass();
+  if (!pick || best < -25) goPass();
   else applyGoMove(pick[0], pick[1]);
 }
 
@@ -681,47 +591,32 @@ function undoMove() {
   } else {
     if (!goState.history.length) return;
     const steps = (gameMode === 'ai' && goState.history.length >= 2) ? 2 : 1;
-    for (let i=0; i<steps; i++) {
-      const h = goState.history.pop();
-      Object.assign(goState, h, { over: false });
-    }
+    for (let i=0; i<steps; i++) Object.assign(goState, goState.history.pop(), { over: false });
     setStatus((goState.turn===1?'黑方':'白方')+'回合', '已悔棋');
   }
   draw();
 }
 
-// =========================================================
-// ======================== 繪圖與點擊 =======================
-// =========================================================
-function draw() {
-  if (currentGame === 'xiangqi') drawXiangqi();
-  else drawGo();
-}
+// ======================== 繪圖與互動 =======================
+function draw() { currentGame === 'xiangqi' ? drawXiangqi() : drawGo(); }
 function drawXiangqi() {
   const W = canvas.width, H = canvas.height, pad = 34;
   const cw = (W - pad*2) / 8, ch = (H - pad*2) / 9;
-  ctx.fillStyle = '#e0b87f';
-  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#e0b87f'; ctx.fillRect(0, 0, W, H);
   ctx.strokeStyle = '#4e341e'; ctx.lineWidth = 1.6;
-  for (let r=0; r<10; r++) {
-    ctx.beginPath(); ctx.moveTo(pad, pad+r*ch); ctx.lineTo(pad+8*cw, pad+r*ch); ctx.stroke();
-  }
+  for (let r=0; r<10; r++) { ctx.beginPath(); ctx.moveTo(pad, pad+r*ch); ctx.lineTo(pad+8*cw, pad+r*ch); ctx.stroke(); }
   for (let c=0; c<9; c++) {
-    if (c===0 || c===8) {
-      ctx.beginPath(); ctx.moveTo(pad+c*cw, pad); ctx.lineTo(pad+c*cw, pad+9*ch); ctx.stroke();
-    } else {
+    if (c===0 || c===8) { ctx.beginPath(); ctx.moveTo(pad+c*cw, pad); ctx.lineTo(pad+c*cw, pad+9*ch); ctx.stroke(); }
+    else {
       ctx.beginPath(); ctx.moveTo(pad+c*cw, pad); ctx.lineTo(pad+c*cw, pad+4*ch); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(pad+c*cw, pad+5*ch); ctx.lineTo(pad+c*cw, pad+9*ch); ctx.stroke();
     }
   }
-  // 九宮斜線
   [[3,0,5,2],[5,0,3,2],[3,7,5,9],[5,7,3,9]].forEach(([c1,r1,c2,r2]) => {
     ctx.beginPath(); ctx.moveTo(pad+c1*cw, pad+r1*ch); ctx.lineTo(pad+c2*cw, pad+r2*ch); ctx.stroke();
   });
   ctx.fillStyle = '#4e341e'; ctx.font = 'bold 22px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText('楚 河', pad + cw*2, pad + ch*4.5);
-  ctx.fillText('漢 界', pad + cw*6, pad + ch*4.5);
-
+  ctx.fillText('楚 河', pad + cw*2, pad + ch*4.5); ctx.fillText('漢 界', pad + cw*6, pad + ch*4.5);
   if (xq.lastMove) {
     ctx.strokeStyle = '#15803d'; ctx.lineWidth = 2.5;
     const [r1,c1,r2,c2] = xq.lastMove;
@@ -733,19 +628,17 @@ function drawXiangqi() {
     const x = pad + c*cw, y = pad + r*ch;
     ctx.beginPath(); ctx.arc(x, y, 23, 0, Math.PI*2);
     ctx.fillStyle = '#f8e6c6'; ctx.fill();
-    ctx.lineWidth = (xq.selected && xq.selected[0]===r && xq.selected[1]===c) ? 3.5 : 2;
-    ctx.strokeStyle = (xq.selected && xq.selected[0]===r && xq.selected[1]===c) ? '#15803d' : (p[0]==='r' ? '#b91c1c' : '#1f2937');
+    const isSel = xq.selected && xq.selected[0]===r && xq.selected[1]===c;
+    ctx.lineWidth = isSel ? 3.5 : 2;
+    ctx.strokeStyle = isSel ? '#15803d' : (p[0]==='r' ? '#b91c1c' : '#1f2937');
     ctx.stroke();
     ctx.fillStyle = p[0]==='r' ? '#b91c1c' : '#1f2937';
-    ctx.font = 'bold 22px serif';
-    ctx.fillText(XQ_NAMES[p], x, y+1);
+    ctx.font = 'bold 22px serif'; ctx.fillText(XQ_NAMES[p], x, y+1);
   }
 }
 function drawGo() {
-  const sz = goState.size, W = canvas.width, pad = 28;
-  const gap = (W - pad*2) / (sz - 1);
-  ctx.fillStyle = '#deb887';
-  ctx.fillRect(0, 0, W, W);
+  const sz = goState.size, W = canvas.width, pad = 28, gap = (W - pad*2) / (sz - 1);
+  ctx.fillStyle = '#deb887'; ctx.fillRect(0, 0, W, W);
   ctx.strokeStyle = '#3f2a17'; ctx.lineWidth = 1.2;
   for (let i=0; i<sz; i++) {
     ctx.beginPath(); ctx.moveTo(pad, pad+i*gap); ctx.lineTo(pad+(sz-1)*gap, pad+i*gap); ctx.stroke();
@@ -756,8 +649,7 @@ function drawGo() {
     const v = goState.board[r][c]; if (!v) continue;
     const x = pad + c*gap, y = pad + r*gap;
     ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI*2);
-    ctx.fillStyle = v === 1 ? '#18181b' : '#f8fafc';
-    ctx.fill();
+    ctx.fillStyle = v === 1 ? '#18181b' : '#f8fafc'; ctx.fill();
     ctx.strokeStyle = v === 1 ? '#000' : '#64748b'; ctx.lineWidth = 1; ctx.stroke();
     if (goState.lastMove && goState.lastMove[0]===r && goState.lastMove[1]===c) {
       ctx.beginPath(); ctx.arc(x, y, Math.max(3, rad*0.28), 0, Math.PI*2);
